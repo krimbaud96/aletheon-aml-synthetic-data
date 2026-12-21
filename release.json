@@ -2,7 +2,7 @@
   "title": "Aletheon Synthetic AML Transactions (Fintech and Credit Union)",
   "short_title": "Aletheon Synthetic AML Transactions",
   "subtitle": "Labelled synthetic bank transactions for testing AML monitoring",
-  "version": "1.0",
+  "version": "1.1",
   "label": "Free public release, not independently reviewed. Scenario parameters are drawn from cited public typology sources (FinCEN, FBI IC3, FATF, published research) and, where no source gives a figure, from Aletheon's recorded judgment. No outside AML expert has reviewed them. Synthetic data: no real customers.",
   "description": "Two synthetic banking datasets (a US fintech and a US credit union) with customers, accounts, counterparties, relationships and transactions, plus a separate answer key: transaction, account and customer labels, expected alerts and graded investigation cases. Money laundering and sanctions typologies are hidden among ordinary activity, including legitimate look-alikes that cause realistic false positives. Each package includes reference rules, a scorer and a dataset checker.",
   "keywords": [
