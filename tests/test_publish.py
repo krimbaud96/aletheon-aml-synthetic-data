@@ -105,7 +105,7 @@ def test_zenodo_first_release_then_new_version(repo, monkeypatch):
             return FakeResponse({"id": 1, "links": {"bucket": "https://b/1"}, "files": []})
         if method == "POST" and url.endswith("/actions/newversion"):
             return FakeResponse({"links": {"latest_draft": "https://sandbox.zenodo.org/api/deposit/depositions/2"}})
-        if method == "GET" and url.endswith("/depositions/2"):
+        if method == "GET" and url.endswith("/depositions/2"):  # latest_draft link
             return FakeResponse({"id": 2, "links": {"bucket": "https://b/2"}, "files": [{"id": "old"}]})
         if method == "POST" and url.endswith("/actions/publish"):
             n = url.split("/")[-3]
@@ -116,16 +116,21 @@ def test_zenodo_first_release_then_new_version(repo, monkeypatch):
     with mock.patch("requests.Session.request", fake_request):
         publish.zenodo(staging)
         rel = json.loads((root / "release.json").read_text())
-        assert rel["doi"] == "10.5072/zenodo.1"
         assert ("PUT", "https://b/1/aletheon-aml-package-v1-fintech.zip") in calls
-        assert "10.5072/zenodo.0" in (root / "README.md").read_text()
+        # sandbox DOIs do not resolve, so they are never written into the public files
+        assert rel["doi"] == "" and "10.5072" not in (root / "README.md").read_text()
 
+        # live Zenodo: a new version of the existing record, and its DOI is recorded
+        rel["zenodo"]["sandbox"] = False
+        (root / "release.json").write_text(json.dumps(rel))
+        monkeypatch.setenv("ZENODO_TOKEN", "t")
         published.append({"id": 1, "submitted": True, "title": rel["title"]})
         calls.clear()
         publish.zenodo(staging)
-        assert ("POST", "https://sandbox.zenodo.org/api/deposit/depositions/1/actions/newversion") in calls
-        assert ("DELETE", "https://sandbox.zenodo.org/api/deposit/depositions/2/files/old") in calls
+        assert ("POST", "https://zenodo.org/api/deposit/depositions/1/actions/newversion") in calls
+        assert ("DELETE", "https://zenodo.org/api/deposit/depositions/2/files/old") in calls
         assert json.loads((root / "release.json").read_text())["doi"] == "10.5072/zenodo.2"
+        assert "10.5072/zenodo.0" in (root / "README.md").read_text()
 
 
 def test_hf_upload(repo, monkeypatch):

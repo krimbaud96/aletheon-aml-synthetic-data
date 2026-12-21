@@ -206,9 +206,15 @@ def zenodo(staging: Path) -> None:
     }
     call("PUT", f"/deposit/depositions/{draft['id']}", json={"metadata": metadata})
     done = call("POST", f"/deposit/depositions/{draft['id']}/actions/publish")
-    rel["doi"], rel["concept_doi"] = done.get("doi", ""), done.get("conceptdoi", "")
+    doi, concept = done.get("doi", ""), done.get("conceptdoi", "")
+    print(f"published {done['links']['html']}  DOI {doi}  (all versions: {concept})")
+    if sandbox:
+        # Sandbox DOIs (10.5072/...) are test DOIs that doi.org does not resolve: keep them out of
+        # the README, CITATION.cff and the Hugging Face and Kaggle cards.
+        print("sandbox run: DOI not recorded. Set zenodo.sandbox to false in release.json for the real DOI.")
+        return
+    rel["doi"], rel["concept_doi"] = doi, concept
     save_release(rel)
-    print(f"published {done['links']['html']}  DOI {rel['doi']}  (all versions: {rel['concept_doi']})")
     render(staging)
 
 
