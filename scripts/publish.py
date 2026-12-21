@@ -247,6 +247,12 @@ def kaggle(staging: Path) -> None:
     if not (os.environ.get("KAGGLE_KEY") or os.environ.get("KAGGLE_API_TOKEN")):
         print("skipping Kaggle: KAGGLE_USERNAME and KAGGLE_KEY are not set")
         return
+    key = os.environ.get("KAGGLE_KEY", "")
+    if key and not os.environ.get("KAGGLE_API_TOKEN") and not re.fullmatch(r"[0-9a-f]{32}", key):
+        # Kaggle's "Generate New Token" now gives an API token, not a legacy 32-character key.
+        # The CLI reads that kind of token only from KAGGLE_API_TOKEN.
+        os.environ["KAGGLE_API_TOKEN"] = key
+        os.environ.pop("KAGGLE_KEY")
     rel = load_release()
     up = staging / "kaggle"
     if up.exists():
