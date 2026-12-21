@@ -4,6 +4,7 @@ name: Publish data release
 # It mints a Zenodo DOI version, uploads to Hugging Face and Kaggle, and
 # commits the DOI back into README.md, CITATION.cff and release.json.
 # A platform whose secret is missing is skipped, so you can add them one at a time.
+# If one platform fails, the others still run; rerun with workflow_dispatch after a fix.
 
 on:
   release:
@@ -53,17 +54,20 @@ jobs:
         run: python scripts/publish.py zenodo staging
 
       - name: Hugging Face
+        if: ${{ !cancelled() }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/publish.py hf staging
 
       - name: Kaggle
+        if: ${{ !cancelled() }}
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: python scripts/publish.py kaggle staging
 
       - name: Save the DOI in the repository
+        if: ${{ !cancelled() }}
         run: |
           python scripts/publish.py render staging
           if git diff --quiet -- README.md CITATION.cff release.json; then

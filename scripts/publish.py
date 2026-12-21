@@ -272,7 +272,23 @@ def kaggle(staging: Path) -> None:
     print(f"published https://www.kaggle.com/datasets/{slug}")
 
 
+SECRETS = ("ZENODO_TOKEN", "ZENODO_SANDBOX_TOKEN", "HF_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN")
+
+
+def clean_secrets() -> None:
+    """Drop stray spaces and newlines that come with a pasted secret; they break HTTP headers."""
+    for name in SECRETS:
+        value = os.environ.get(name)
+        if value is None:
+            continue
+        if value.strip():
+            os.environ[name] = value.strip()
+        else:
+            del os.environ[name]
+
+
 def main(argv: list[str]) -> None:
+    clean_secrets()
     if len(argv) < 2 or argv[0] not in {"stage", "zenodo", "hf", "kaggle", "render"}:
         sys.exit(__doc__)
     cmd, path = argv[0], Path(argv[1])
