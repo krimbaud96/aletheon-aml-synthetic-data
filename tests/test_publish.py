@@ -164,3 +164,19 @@ def test_clean_secrets_strips_pasted_whitespace(monkeypatch):
     publish.clean_secrets()
     assert publish.os.environ["ZENODO_SANDBOX_TOKEN"] == "abc123"
     assert "HF_TOKEN" not in publish.os.environ
+
+
+def test_kaggle_new_style_token_goes_to_api_token(repo, monkeypatch):
+    _, staging = repo
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    monkeypatch.setenv("KAGGLE_KEY", "KGAT_notalegacykey")
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "")  # so monkeypatch restores it afterwards
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen.setdefault("token", publish.os.environ.get("KAGGLE_API_TOKEN"))
+        seen.setdefault("key", publish.os.environ.get("KAGGLE_KEY"))
+        return mock.Mock(returncode=1, stdout="")
+    monkeypatch.setattr(publish.subprocess, "run", fake_run)
+    publish.kaggle(staging)
+    assert seen == {"token": "KGAT_notalegacykey", "key": None}
