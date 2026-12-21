@@ -10,6 +10,7 @@ repository-code: "https://github.com/{{github_repo}}"
 url: "https://huggingface.co/datasets/{{huggingface_repo}}"
 abstract: "{{description}}"
 authors:
-  - name: "LICENSOR NAME (to be decided)"
+  - family-names: "Lee"
+    given-names: "Bongha"
 keywords:
 {{keywords_yaml}}

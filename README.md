@@ -52,7 +52,7 @@ This data is synthetic. It is meant for testing, benchmarking, teaching and rese
 
 ## Licence
 
-- Data (everything in the sector packages except the two `.py` scripts): [CC BY 4.0](LICENSE-DATA). You may share and adapt it, including commercially, if you give credit: "Synthetic data by LICENSOR NAME (to be decided), licensed under CC BY 4.0", with a link to this repository.
+- Data (everything in the sector packages except the two `.py` scripts): [CC BY 4.0](LICENSE-DATA). You may share and adapt it, including commercially, if you give credit: "Synthetic data by Bongha Lee, licensed under CC BY 4.0", with a link to this repository.
 - Code (`score_alerts.py`, `check_dataset.py`, `scripts/`, notebooks): [MIT](LICENSE).
 - Each package also carries the same terms in its own `LICENSE.txt`.
 

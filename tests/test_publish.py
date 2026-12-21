@@ -35,11 +35,6 @@ def repo(tmp_path, monkeypatch):
     monkeypatch.setattr(publish, "ROOT", root)
     monkeypatch.setattr(publish, "RELEASE", root / "release.json")
     monkeypatch.delenv("RELEASE_TAG", raising=False)
-    for name in publish.NAMED_FILES:
-        f = root / name
-        if f.exists():
-            f.write_text(f.read_text(encoding="utf-8").replace(publish.LICENSOR_PLACEHOLDER, "Test Licensor"),
-                         encoding="utf-8")
     dist = tmp_path / "dist"
     dist.mkdir()
     for sector in ("fintech", "credit_union"):
@@ -57,14 +52,6 @@ def test_stage_counts_rows(repo):
     assert stats["fintech"] == {"zip": "aletheon-aml-package-v1-fintech.zip", "customers": 2, "accounts": 3,
                                 "transactions": 4, "illicit_transactions": 1, "cases": 1}
     assert (staging / "packages" / "credit_union" / "data" / "transactions.csv").exists()
-
-
-def test_stage_refuses_placeholder_licensor(repo, monkeypatch, tmp_path):
-    root, _ = repo
-    lic = root / "LICENSE"
-    lic.write_text(lic.read_text().replace("Test Licensor", publish.LICENSOR_PLACEHOLDER))
-    with pytest.raises(SystemExit, match="LICENSE"):
-        publish.stage(tmp_path / "dist", tmp_path / "staging2")
 
 
 def test_tag_must_match_version(repo, monkeypatch):

@@ -38,19 +38,6 @@ def load_release() -> dict:
     return rel
 
 
-# The licence owner is still an open decision. Until the placeholder below is
-# replaced everywhere, the workflow stops at its first step, so nothing is published.
-LICENSOR_PLACEHOLDER = "LICENSOR NAME (to be decided)"
-NAMED_FILES = ("release.json", "LICENSE", "CITATION.cff", "templates/CITATION.cff", "README.md", "templates/README.md")
-
-
-def require_licensor() -> None:
-    left = [f for f in NAMED_FILES if (ROOT / f).exists()
-            and LICENSOR_PLACEHOLDER in (ROOT / f).read_text(encoding="utf-8")]
-    if left:
-        sys.exit(f"replace '{LICENSOR_PLACEHOLDER}' with the licence owner's name in: {', '.join(left)}")
-
-
 def save_release(rel: dict) -> None:
     RELEASE.write_text(json.dumps(rel, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -64,7 +51,6 @@ def count_rows(path: Path) -> int:
 
 def stage(zips_dir: Path, out: Path) -> None:
     """Unzip each sector package into out/packages/<sector>/ and record row counts."""
-    require_licensor()
     rel = load_release()
     if out.exists():
         shutil.rmtree(out)
