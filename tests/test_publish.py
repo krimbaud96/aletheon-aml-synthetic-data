@@ -145,10 +145,12 @@ def test_hf_upload(repo, monkeypatch):
 def test_kaggle_create_when_missing(repo, monkeypatch):
     _, staging = repo
     monkeypatch.setenv("KAGGLE_KEY", "k")
-    runs = []
+    runs, created = [], {}
 
     def fake_run(cmd, **kw):
         runs.append(cmd)
+        if cmd[2] == "create":
+            created.update(json.loads((staging / "kaggle" / "dataset-metadata.json").read_text()))
         if cmd[2] == "status":
             return mock.Mock(returncode=1, stdout="404 not found", stderr="")
         return mock.Mock(returncode=0, stdout="Upload successful", stderr="")
@@ -156,8 +158,10 @@ def test_kaggle_create_when_missing(repo, monkeypatch):
     monkeypatch.setattr(publish.subprocess, "run", fake_run)
     publish.kaggle(staging)
     assert runs[1][:3] == ["kaggle", "datasets", "create"] and "--public" in runs[1]
+    assert runs[2][:3] == ["kaggle", "datasets", "metadata"]
     meta = json.loads((staging / "kaggle" / "dataset-metadata.json").read_text())
-    assert meta["licenses"] == [{"name": "CC-BY-4.0"}]
+    assert "licenses" not in meta  # the update call rejects licence names
+    assert created["licenses"] == [{"name": "CC-BY-4.0"}]
 
 
 def test_clean_secrets_strips_pasted_whitespace(monkeypatch):

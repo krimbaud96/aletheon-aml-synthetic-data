@@ -272,12 +272,17 @@ def kaggle(staging: Path) -> None:
         cmd = ["kaggle", "datasets", "version", "-p", str(up), "-r", "zip", "-m", f"Release v{rel['version']}"]
     else:
         cmd = ["kaggle", "datasets", "create", "-p", str(up), "-r", "zip", "--public"]
-    print(" ".join(cmd))
+    print(" ".join(cmd), flush=True)
     # The Kaggle CLI can report a failed create or version and still exit 0, so read its output too.
     done = subprocess.run(cmd, capture_output=True, text=True)
     print(done.stdout + done.stderr)
     if done.returncode != 0 or re.search(r"\berror\b", done.stdout + done.stderr, re.I):
         sys.exit("Kaggle upload failed; see the output above")
+    # The licence is set when the dataset is created. Kaggle's metadata-update call rejects
+    # the same "CC-BY-4.0" name that create accepts, so leave licences out of the update.
+    meta.pop("licenses", None)
+    (up / "dataset-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    sys.stdout.flush()
     subprocess.run(["kaggle", "datasets", "metadata", slug, "-p", str(up), "--update"], check=False)
     print(f"published https://www.kaggle.com/datasets/{slug}")
 
