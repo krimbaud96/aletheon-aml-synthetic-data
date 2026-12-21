@@ -23,8 +23,8 @@
     }
   ],
   "github_repo": "krimbaud96/aletheon-aml-synthetic-data",
-  "huggingface_repo": "krimbaud96/aml-synthetic-transactions",
-  "kaggle_dataset": "krimbaud96/aml-synthetic-transactions",
+  "huggingface_repo": "aletheon/aml-synthetic-transactions",
+  "kaggle_dataset": "bonghalee/aml-synthetic-transactions",
   "zenodo": {
     "sandbox": true
   },
