@@ -3,7 +3,7 @@ message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Aletheon Synthetic AML Transactions (Fintech and Credit Union)"
 version: "1.0"
-date-released: "2026-12-20"
+date-released: "2026-12-21"
 # doi: added automatically after the first Zenodo publication
 license: CC-BY-4.0
 repository-code: "https://github.com/krimbaud96/aletheon-aml-synthetic-data"
