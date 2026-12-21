@@ -273,7 +273,11 @@ def kaggle(staging: Path) -> None:
     else:
         cmd = ["kaggle", "datasets", "create", "-p", str(up), "-r", "zip", "--public"]
     print(" ".join(cmd))
-    subprocess.run(cmd, check=True)
+    # The Kaggle CLI can report a failed create or version and still exit 0, so read its output too.
+    done = subprocess.run(cmd, capture_output=True, text=True)
+    print(done.stdout + done.stderr)
+    if done.returncode != 0 or re.search(r"\berror\b", done.stdout + done.stderr, re.I):
+        sys.exit("Kaggle upload failed; see the output above")
     subprocess.run(["kaggle", "datasets", "metadata", slug, "-p", str(up), "--update"], check=False)
     print(f"published https://www.kaggle.com/datasets/{slug}")
 
