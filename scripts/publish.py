@@ -279,11 +279,21 @@ def kaggle(staging: Path) -> None:
     if done.returncode != 0 or re.search(r"\berror\b", done.stdout + done.stderr, re.I):
         sys.exit("Kaggle upload failed; see the output above")
     # The licence is set when the dataset is created. Kaggle's metadata-update call rejects
-    # the same "CC-BY-4.0" name that create accepts, so leave licences out of the update.
-    meta.pop("licenses", None)
-    (up / "dataset-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    sys.stdout.flush()
-    subprocess.run(["kaggle", "datasets", "metadata", slug, "-p", str(up), "--update"], check=False)
+    # the "CC-BY-4.0" name that create accepts but needs exactly one licence, so send back
+    # the licence entry Kaggle itself reports for the dataset (kaggle-cli issue 1264).
+    current = staging / "kaggle-current"
+    current.mkdir(exist_ok=True)
+    subprocess.run(["kaggle", "datasets", "metadata", slug, "-p", str(current)], check=False)
+    try:
+        meta["licenses"] = json.loads((current / "dataset-metadata.json").read_text(encoding="utf-8"))["licenses"][:1]
+        print(f"Kaggle reports the licence as {meta['licenses']}")
+    except (OSError, ValueError, KeyError):
+        print("could not read Kaggle's licence entry; leaving the dataset's metadata as it is")
+        meta = None
+    if meta:
+        (up / "dataset-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        sys.stdout.flush()
+        subprocess.run(["kaggle", "datasets", "metadata", slug, "-p", str(up), "--update"], check=False)
     print(f"published https://www.kaggle.com/datasets/{slug}")
 
 
