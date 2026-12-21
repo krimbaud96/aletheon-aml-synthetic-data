@@ -3,8 +3,8 @@
 
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data%20licence-CC%20BY%204.0-blue.svg)](LICENSE-DATA)
 [![Code licence: MIT](https://img.shields.io/badge/code%20licence-MIT-green.svg)](LICENSE)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-yellow.svg)](https://huggingface.co/datasets/krimbaud96/aml-synthetic-transactions)
-[![Kaggle](https://img.shields.io/badge/Kaggle-dataset-20BEFF.svg)](https://www.kaggle.com/datasets/krimbaud96/aml-synthetic-transactions)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-yellow.svg)](https://huggingface.co/datasets/aletheon/aml-synthetic-transactions)
+[![Kaggle](https://img.shields.io/badge/Kaggle-dataset-20BEFF.svg)](https://www.kaggle.com/datasets/bonghalee/aml-synthetic-transactions)
 
 > **Free public release, not independently reviewed. Scenario parameters are drawn from cited public typology sources (FinCEN, FBI IC3, FATF, published research) and, where no source gives a figure, from Aletheon's recorded judgment. No outside AML expert has reviewed them. Synthetic data: no real customers.**
 
@@ -17,8 +17,8 @@ Version 1.0 · DOI: assigned on first Zenodo publication
 | Where | What you get |
 |---|---|
 | [GitHub Releases](https://github.com/krimbaud96/aletheon-aml-synthetic-data/releases/latest) | One zip per sector, with checksums |
-| [Hugging Face](https://huggingface.co/datasets/krimbaud96/aml-synthetic-transactions) | Unzipped CSVs, browsable in the dataset viewer, loadable with `datasets` or pandas |
-| [Kaggle](https://www.kaggle.com/datasets/krimbaud96/aml-synthetic-transactions) | The same files, with a starter notebook |
+| [Hugging Face](https://huggingface.co/datasets/aletheon/aml-synthetic-transactions) | Unzipped CSVs, browsable in the dataset viewer, loadable with `datasets` or pandas |
+| [Kaggle](https://www.kaggle.com/datasets/bonghalee/aml-synthetic-transactions) | The same files, with a starter notebook |
 | Zenodo | Permanent archive with a DOI, for citation (link appears after the first release) |
 
 ## What is inside

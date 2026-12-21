@@ -7,7 +7,7 @@ date-released: "2026-12-20"
 # doi: added automatically after the first Zenodo publication
 license: CC-BY-4.0
 repository-code: "https://github.com/krimbaud96/aletheon-aml-synthetic-data"
-url: "https://huggingface.co/datasets/krimbaud96/aml-synthetic-transactions"
+url: "https://huggingface.co/datasets/aletheon/aml-synthetic-transactions"
 abstract: "Two synthetic banking datasets (a US fintech and a US credit union) with customers, accounts, counterparties, relationships and transactions, plus a separate answer key: transaction, account and customer labels, expected alerts and graded investigation cases. Money laundering and sanctions typologies are hidden among ordinary activity, including legitimate look-alikes that cause realistic false positives. Each package includes reference rules, a scorer and a dataset checker."
 authors:
   - name: "LICENSOR NAME (to be decided)"
