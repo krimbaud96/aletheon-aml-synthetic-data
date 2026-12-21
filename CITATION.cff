@@ -4,7 +4,7 @@ type: dataset
 title: "Aletheon Synthetic AML Transactions (Fintech and Credit Union)"
 version: "1.0"
 date-released: "2026-12-21"
-# doi: added automatically after the first Zenodo publication
+doi: "10.5281/zenodo.25469066"
 license: CC-BY-4.0
 repository-code: "https://github.com/krimbaud96/aletheon-aml-synthetic-data"
 url: "https://huggingface.co/datasets/aletheon/aml-synthetic-transactions"

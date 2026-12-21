@@ -1,6 +1,6 @@
 # Aletheon Synthetic AML Transactions (Fintech and Credit Union)
 
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25469066.svg)](https://doi.org/10.5281/zenodo.25469066)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data%20licence-CC%20BY%204.0-blue.svg)](LICENSE-DATA)
 [![Code licence: MIT](https://img.shields.io/badge/code%20licence-MIT-green.svg)](LICENSE)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-yellow.svg)](https://huggingface.co/datasets/aletheon/aml-synthetic-transactions)
@@ -10,7 +10,7 @@
 
 Two synthetic banking datasets (a US fintech and a US credit union) with customers, accounts, counterparties, relationships and transactions, plus a separate answer key: transaction, account and customer labels, expected alerts and graded investigation cases. Money laundering and sanctions typologies are hidden among ordinary activity, including legitimate look-alikes that cause realistic false positives. Each package includes reference rules, a scorer and a dataset checker.
 
-Version 1.0 · DOI: assigned on first Zenodo publication
+Version 1.0 · DOI: [10.5281/zenodo.25469066](https://doi.org/10.5281/zenodo.25469066)
 
 ## Download
 
@@ -19,7 +19,7 @@ Version 1.0 · DOI: assigned on first Zenodo publication
 | [GitHub Releases](https://github.com/krimbaud96/aletheon-aml-synthetic-data/releases/latest) | One zip per sector, with checksums |
 | [Hugging Face](https://huggingface.co/datasets/aletheon/aml-synthetic-transactions) | Unzipped CSVs, browsable in the dataset viewer, loadable with `datasets` or pandas |
 | [Kaggle](https://www.kaggle.com/datasets/bonghalee/aml-synthetic-transactions) | The same files, with a starter notebook |
-| Zenodo | Permanent archive with a DOI, for citation (link appears after the first release) |
+| [Zenodo](https://doi.org/10.5281/zenodo.25469066) | Permanent archive with a DOI, for citation |
 
 ## What is inside
 
