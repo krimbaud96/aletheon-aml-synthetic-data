@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "{{title}}"
+version: "{{version}}"
+date-released: "{{date}}"
+{{doi_cff}}
+license: CC-BY-4.0
+repository-code: "https://github.com/{{github_repo}}"
+url: "https://huggingface.co/datasets/{{huggingface_repo}}"
+abstract: "{{description}}"
+authors:
+  - name: "LICENSOR NAME (to be decided)"
+keywords:
+{{keywords_yaml}}

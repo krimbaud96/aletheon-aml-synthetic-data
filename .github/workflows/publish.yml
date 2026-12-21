@@ -1,0 +1,77 @@
+name: Publish data release
+
+# Runs when you publish a GitHub Release with the sector zips attached.
+# It mints a Zenodo DOI version, uploads to Hugging Face and Kaggle, and
+# commits the DOI back into README.md, CITATION.cff and release.json.
+# A platform whose secret is missing is skipped, so you can add them one at a time.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish again, e.g. v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publishing tools
+        run: pip install "huggingface_hub>=0.25" "requests>=2.31" "kaggle>=1.6"
+
+      - name: Download the release zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$RELEASE_TAG" --pattern "*.zip" --dir dist
+
+      - name: Unpack and count rows
+        run: python scripts/publish.py stage dist staging
+
+      - name: Zenodo (DOI)
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_SANDBOX_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+        run: python scripts/publish.py zenodo staging
+
+      - name: Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/publish.py hf staging
+
+      - name: Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python scripts/publish.py kaggle staging
+
+      - name: Save the DOI in the repository
+        run: |
+          python scripts/publish.py render staging
+          if git diff --quiet -- README.md CITATION.cff release.json; then
+            echo "nothing to commit"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md CITATION.cff release.json
+            git commit -m "Record DOI and stats for $RELEASE_TAG"
+            git push
+          fi
