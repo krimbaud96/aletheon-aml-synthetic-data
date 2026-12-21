@@ -169,7 +169,7 @@ def zenodo(staging: Path) -> None:
             sys.exit(f"Zenodo {method} {url} failed: {r.status_code} {r.text[:500]}")
         return r.json() if r.content else {}
 
-    mine = call("GET", "/deposit/depositions", params={"size": 100, "sort": "mostrecent"})
+    mine = call("GET", "/deposit/depositions", params={"size": 25, "sort": "mostrecent"})
     published = [d for d in mine if d.get("submitted") and d.get("title") == rel["title"]]
     if published:
         latest = max(published, key=lambda d: d["id"])
