@@ -156,3 +156,11 @@ def test_kaggle_create_when_missing(repo, monkeypatch):
     assert runs[1][:3] == ["kaggle", "datasets", "create"] and "--public" in runs[1]
     meta = json.loads((staging / "kaggle" / "dataset-metadata.json").read_text())
     assert meta["licenses"] == [{"name": "CC-BY-4.0"}]
+
+
+def test_clean_secrets_strips_pasted_whitespace(monkeypatch):
+    monkeypatch.setenv("ZENODO_SANDBOX_TOKEN", "  abc123\n")
+    monkeypatch.setenv("HF_TOKEN", "\n")
+    publish.clean_secrets()
+    assert publish.os.environ["ZENODO_SANDBOX_TOKEN"] == "abc123"
+    assert "HF_TOKEN" not in publish.os.environ
