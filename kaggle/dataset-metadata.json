@@ -4,6 +4,6 @@
   "id": "",
   "description": "",
   "licenses": [{"name": "CC-BY-4.0"}],
-  "keywords": ["finance", "banking", "crime", "tabular", "classification", "binary classification"],
+  "keywords": ["finance", "banking", "crime", "tabular", "binary classification"],
   "expectedUpdateFrequency": "semiannually"
 }

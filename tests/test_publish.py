@@ -149,7 +149,9 @@ def test_kaggle_create_when_missing(repo, monkeypatch):
 
     def fake_run(cmd, **kw):
         runs.append(cmd)
-        return mock.Mock(returncode=1, stdout="404 not found")
+        if cmd[2] == "status":
+            return mock.Mock(returncode=1, stdout="404 not found", stderr="")
+        return mock.Mock(returncode=0, stdout="Upload successful", stderr="")
 
     monkeypatch.setattr(publish.subprocess, "run", fake_run)
     publish.kaggle(staging)
@@ -176,7 +178,21 @@ def test_kaggle_new_style_token_goes_to_api_token(repo, monkeypatch):
     def fake_run(cmd, **kw):
         seen.setdefault("token", publish.os.environ.get("KAGGLE_API_TOKEN"))
         seen.setdefault("key", publish.os.environ.get("KAGGLE_KEY"))
-        return mock.Mock(returncode=1, stdout="")
+        return mock.Mock(returncode=1 if cmd[2] == "status" else 0, stdout="", stderr="")
     monkeypatch.setattr(publish.subprocess, "run", fake_run)
     publish.kaggle(staging)
     assert seen == {"token": "KGAT_notalegacykey", "key": None}
+
+
+def test_kaggle_error_with_exit_zero_fails(repo, monkeypatch):
+    _, staging = repo
+    monkeypatch.setenv("KAGGLE_KEY", "0" * 32)
+
+    def fake_run(cmd, **kw):
+        if cmd[2] == "status":
+            return mock.Mock(returncode=1, stdout="", stderr="")
+        return mock.Mock(returncode=0, stdout="Dataset creation error: You have exceeded the max category limit",
+                         stderr="")
+    monkeypatch.setattr(publish.subprocess, "run", fake_run)
+    with pytest.raises(SystemExit, match="Kaggle upload failed"):
+        publish.kaggle(staging)
