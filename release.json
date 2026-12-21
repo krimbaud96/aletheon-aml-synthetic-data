@@ -19,7 +19,7 @@
   ],
   "creators": [
     {
-      "name": "LICENSOR NAME (to be decided)"
+      "name": "Lee, Bongha"
     }
   ],
   "github_repo": "krimbaud96/aletheon-aml-synthetic-data",
@@ -40,5 +40,5 @@
   },
   "doi": "",
   "concept_doi": "",
-  "credit": "Synthetic data by LICENSOR NAME (to be decided), licensed under CC BY 4.0"
+  "credit": "Synthetic data by Bongha Lee, licensed under CC BY 4.0"
 }
