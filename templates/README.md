@@ -43,7 +43,7 @@ Each sector folder has:
 python fintech/score_alerts.py my_alerts.csv --package fintech
 ```
 
-The starter notebook (`notebooks/aletheon_aml_starter.ipynb`) loads the data, runs a simple rule and scores it.
+The starter notebook (`notebooks/haste_aml_starter.ipynb`) loads the data, runs a simple rule and scores it.
 
 ## Limitations
 

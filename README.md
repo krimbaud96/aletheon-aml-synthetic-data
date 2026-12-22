@@ -1,4 +1,4 @@
-# Aletheon Synthetic AML Transactions (Fintech and Credit Union)
+# Haste Synthetic AML Transactions (Fintech and Credit Union)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25469066.svg)](https://doi.org/10.5281/zenodo.25469066)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data%20licence-CC%20BY%204.0-blue.svg)](LICENSE-DATA)
@@ -6,7 +6,7 @@
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-yellow.svg)](https://huggingface.co/datasets/aletheon/aml-synthetic-transactions)
 [![Kaggle](https://img.shields.io/badge/Kaggle-dataset-20BEFF.svg)](https://www.kaggle.com/datasets/bonghalee/aml-synthetic-transactions)
 
-> **Free public release, not independently reviewed. Scenario parameters are drawn from cited public typology sources (FinCEN, FBI IC3, FATF, published research) and, where no source gives a figure, from Aletheon's recorded judgment. No outside AML expert has reviewed them. Synthetic data: no real customers.**
+> **Free public release, not independently reviewed. Scenario parameters are drawn from cited public typology sources (FinCEN, FBI IC3, FATF, published research) and, where no source gives a figure, from Haste's recorded judgment. No outside AML expert has reviewed them. Synthetic data: no real customers.**
 
 Two synthetic banking datasets (a US fintech and a US credit union) with customers, accounts, counterparties, relationships and transactions, plus a separate answer key: transaction, account and customer labels, expected alerts and graded investigation cases. Money laundering and sanctions typologies are hidden among ordinary activity, including legitimate look-alikes that cause realistic false positives. Each package includes reference rules, a scorer and a dataset checker.
 
@@ -44,7 +44,7 @@ Each sector folder has:
 python fintech/score_alerts.py my_alerts.csv --package fintech
 ```
 
-The starter notebook (`notebooks/aletheon_aml_starter.ipynb`) loads the data, runs a simple rule and scores it.
+The starter notebook (`notebooks/haste_aml_starter.ipynb`) loads the data, runs a simple rule and scores it.
 
 ## Limitations
 

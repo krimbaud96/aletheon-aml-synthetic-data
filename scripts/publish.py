@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish an Aletheon data release to Zenodo, Hugging Face and Kaggle.
+"""Publish an Haste data release to Zenodo, Hugging Face and Kaggle.
 
 Run by .github/workflows/publish.yml when a GitHub Release is published. Each
 step can also be run by hand:
@@ -235,7 +235,7 @@ def hf(staging: Path) -> None:
     card = render_text((ROOT / "hf" / "README.md").read_text(encoding="utf-8"), values(rel, staging))
     (up / "README.md").write_text(card, encoding="utf-8")
     shutil.copy(ROOT / "LICENSE-DATA", up / "LICENSE")
-    shutil.copy(ROOT / "notebooks" / "aletheon_aml_starter.ipynb", up / "aletheon_aml_starter.ipynb")
+    shutil.copy(ROOT / "notebooks" / "haste_aml_starter.ipynb", up / "haste_aml_starter.ipynb")
 
     api = HfApi(token=token)
     repo = rel["huggingface_repo"]
