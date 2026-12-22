@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
-title: "Aletheon Synthetic AML Transactions (Fintech and Credit Union)"
+title: "Haste Synthetic AML Transactions (Fintech and Credit Union)"
 version: "1.0"
 date-released: "2026-12-21"
 doi: "10.5281/zenodo.25469066"

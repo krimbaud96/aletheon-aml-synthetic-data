@@ -103,7 +103,7 @@ Download a sector folder, run your rules or model on `data/`, save the alerts wi
 python fintech/score_alerts.py my_alerts.csv --package fintech
 ```
 
-The starter notebook `aletheon_aml_starter.ipynb` does this end to end with a simple rule.
+The starter notebook `haste_aml_starter.ipynb` does this end to end with a simple rule.
 
 ## Intended use and limitations
 

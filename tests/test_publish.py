@@ -38,9 +38,9 @@ def repo(tmp_path, monkeypatch):
     dist = tmp_path / "dist"
     dist.mkdir()
     for sector in ("fintech", "credit_union"):
-        with zipfile.ZipFile(dist / f"aletheon-aml-package-v1-{sector}.zip", "w") as zf:
+        with zipfile.ZipFile(dist / f"haste-aml-package-v1-{sector}.zip", "w") as zf:
             for name, body in TABLES.items():
-                zf.writestr(f"aletheon-aml-package-v1-{sector}/{name}", body)
+                zf.writestr(f"haste-aml-package-v1-{sector}/{name}", body)
     staging = tmp_path / "staging"
     publish.stage(dist, staging)
     return root, staging
@@ -49,7 +49,7 @@ def repo(tmp_path, monkeypatch):
 def test_stage_counts_rows(repo):
     _, staging = repo
     stats = json.loads((staging / "stats.json").read_text())
-    assert stats["fintech"] == {"zip": "aletheon-aml-package-v1-fintech.zip", "customers": 2, "accounts": 3,
+    assert stats["fintech"] == {"zip": "haste-aml-package-v1-fintech.zip", "customers": 2, "accounts": 3,
                                 "transactions": 4, "illicit_transactions": 1, "cases": 1}
     assert (staging / "packages" / "credit_union" / "data" / "transactions.csv").exists()
 
@@ -116,7 +116,7 @@ def test_zenodo_first_release_then_new_version(repo, monkeypatch):
     with mock.patch("requests.Session.request", fake_request):
         publish.zenodo(staging)
         rel = json.loads((root / "release.json").read_text())
-        assert ("PUT", "https://b/1/aletheon-aml-package-v1-fintech.zip") in calls
+        assert ("PUT", "https://b/1/haste-aml-package-v1-fintech.zip") in calls
         # sandbox DOIs do not resolve, so they are never written into the public files
         assert rel["doi"] == "" and "10.5072" not in (root / "README.md").read_text()
 
